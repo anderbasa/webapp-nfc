@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>UDA 2026</title>
+  <meta name="description" content="Gure oroitzapenen bilduma. Escanea el imán y revive el momento." />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="theme-color" content="#b8895b" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="UDA 2026" />
+  <meta property="og:description" content="Gure oroitzapenen bilduma. Escanea el imán y revive el momento." />
+  <meta property="og:image" content="icon-512.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Caveat:wght@500;700&family=Special+Elite&family=Inter:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Caveat:wght@500;700&family=Special+Elite&family=Inter:wght@400;500&display=swap" /></noscript>
+  <link rel="preload" href="data/gate.json" as="fetch" crossorigin />
+  <link rel="preload" href="data/countries.enc" as="fetch" crossorigin />
+  <link rel="preload" href="data/catalog.enc" as="fetch" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/entrada.css" />
+</head>
+<body>
+  <header class="site-header">
+    <span class="wordmark">Ahaztezina</span>
+    <h1 class="site-title">UDA 2026</h1>
+    <p class="site-subtitle">Gure oroitzapenen bilduma</p>
+    <div class="site-actions">
+      <button class="stamp-btn" id="surprise-btn" type="button">🎲 Sorpréndeme</button>
+      <a class="stamp-btn stamp-btn--link" href="resumen.html">📊 Resumen del verano</a>
+      <button class="stamp-btn" id="entrada-btn" type="button">⛵ Ver la entrada</button>
+    </div>
+  </header>
+
+  <main class="board" id="board" aria-live="polite">
+    <!-- Los imanes se generan aquí por JavaScript -->
+  </main>
+
+  <script defer src="js/vault.js"></script>
+  <script defer src="js/photos.js"></script>
+  <script defer src="js/entrada.js"></script>
+  <script defer src="js/app.js"></script>
+  <script defer src="js/register-sw.js"></script>
+</body>
+</html>

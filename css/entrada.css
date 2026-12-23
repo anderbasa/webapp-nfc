@@ -1,0 +1,71 @@
+/* La entrada en 3D de la portada (js/entrada.js). Va por encima del corcho y desliza ella sola. */
+.entrada{
+  --bg:#cfe6e3;--load:#2b2e3a;--ui:'Inter',system-ui,sans-serif;--title:600 40px/1.04 'Fraunces',Georgia,serif;--say:700 25px/1.15 'Caveat',cursive;--r:4px;
+  --chip:#fbf8f2;--chip-fg:#2b2e3a;--accent:#c1442d;--accent-fg:#fff;--dot:#fbf8f2;--rail:#2b2e3a;
+  --panel:#fbf8f2;--panel-fg:#2b2e3a;--panel-2:#55596b;--edge:#c1442d;
+  --top:env(safe-area-inset-top,0px);--bottom:env(safe-area-inset-bottom,0px);--ease:cubic-bezier(.22,.8,.24,1);
+  font:400 16px/1.4 var(--ui);color:var(--chip-fg);background:var(--bg);color-scheme:light;
+}
+.entrada *{box-sizing:border-box;margin:0}
+.entrada button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.entrada button:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:var(--r);box-shadow:0 0 0 6px var(--accent)}
+.entrada .e-enter:disabled{opacity:.6;cursor:default}
+.entrada .e-track{height:800vh}
+.entrada .e-stage{position:fixed;inset:0;height:100lvh}
+.entrada .e-stage canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .7s ease}
+.entrada.ready .e-stage canvas{opacity:1}
+.entrada .e-veil{position:fixed;inset:0;height:100lvh;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.entrada .e-veil.on{opacity:1}
+.entrada .e-loading{position:fixed;inset:0;display:grid;place-items:center;font:var(--title);font-size:38px;color:var(--load);transition:opacity .2s ease;pointer-events:none}
+.entrada.ready .e-loading,.entrada.flat .e-loading{opacity:0}
+.entrada .e-ui{position:fixed;z-index:5;transition:opacity .35s ease,visibility .35s}
+.entrada .off{opacity:0;visibility:hidden}
+.entrada .e-skip{top:calc(var(--top) + 12px);right:16px;min-height:44px;padding:0 16px;border:0;border-radius:var(--r);background:var(--chip);color:var(--chip-fg);font-weight:700;font-size:15px}
+.entrada .e-cap{left:16px;right:72px;bottom:calc(var(--bottom) + 22px);width:fit-content;max-width:min(400px,calc(100vw - 88px));padding:13px 18px;border-radius:var(--r);background:var(--chip);color:var(--chip-fg);font:var(--say);text-wrap:balance}
+.entrada .e-go{left:16px;right:16px;bottom:calc(var(--bottom) + 22px);display:flex;flex-direction:column;align-items:center;gap:10px}
+.entrada .e-go button,.entrada .e-enter{border:0;border-radius:var(--r);background:var(--accent);color:var(--accent-fg);font-weight:700;transition:transform .16s var(--ease)}
+.entrada .e-go button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;font-size:18px}
+.entrada .e-go button:active,.entrada .e-enter:active{transform:scale(.97)}
+.entrada .e-go span{padding:4px 12px;border-radius:9px;background:var(--chip);font-size:15px;font-weight:600}
+.entrada .e-go svg{animation:e-nudge 1.8s ease-in-out infinite}
+@keyframes e-nudge{50%{transform:translateY(-4px)}}
+.entrada .e-line{right:8px;top:50%;height:216px;width:44px;margin-top:-108px}
+.entrada .e-line::before{content:"";position:absolute;left:19px;top:22px;bottom:22px;width:6px;border-radius:3px;background:var(--rail,var(--chip))}
+.entrada .e-line i{position:absolute;left:19px;top:22px;width:6px;height:172px;border-radius:3px;background:var(--accent);transform-origin:top;transform:scaleY(0)}
+.entrada .e-line button{position:absolute;left:0;width:44px;height:44px;padding:0;border:0;background:none}
+.entrada .e-line button::before{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--dot);border:4px solid var(--rail,var(--chip))}
+.entrada .e-line button[aria-current]::after{content:"";position:absolute;inset:18.5px;border-radius:50%;background:var(--accent)}
+.entrada .e-panel{left:0;right:0;bottom:0;padding:22px 24px calc(var(--bottom) + 16px);background:var(--panel);color:var(--panel-fg);border-top:5px solid var(--edge);display:grid;gap:12px;transition:transform .65s var(--ease),opacity .3s ease,visibility .65s}
+.entrada .e-panel.off{transform:translateY(104%)}
+.entrada .e-panel .over{font:var(--say);color:var(--panel-2)}
+.entrada .e-panel .e-h1{font:var(--title);font-size:44px;line-height:1}
+.entrada .e-panel .txt{font-size:17px;line-height:1.42;max-width:44ch;color:var(--panel-2)}
+.entrada .e-enter{min-height:54px;font-size:17px}
+.entrada .e-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 16px;font-size:14px;color:var(--panel-2)}
+.entrada .e-foot button{min-height:44px;padding:0;border:0;background:none;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:900px){
+  .entrada .e-cap{left:40px;bottom:40px;font-size:25px;max-width:460px;padding:18px 24px}
+  .entrada .e-go{bottom:40px}.entrada .e-line{right:28px}.entrada .e-skip{top:24px;right:28px}
+  .entrada .e-panel{left:auto;right:7vw;bottom:auto;top:50%;width:420px;translate:0 -50%;padding:32px 32px 18px;border-radius:0 0 18px 18px;gap:16px}
+  .entrada .e-panel.off{transform:translateX(60px)}
+  .entrada .e-panel .e-h1{font-size:54px}
+}
+@media(max-height:560px) and (max-width:899px){
+  .entrada .e-panel{left:auto;width:min(400px,52vw);top:0;align-content:center;border-top:0;border-left:5px solid var(--edge)}
+  .entrada .e-panel .txt{display:none}.entrada .e-panel .e-h1{font-size:34px}.entrada .e-panel.off{transform:translateX(60px)}
+}
+@media(prefers-reduced-motion:reduce){.entrada *{transition-duration:.01ms!important;animation:none!important}}
+.entrada.still .e-track{height:100vh}
+
+.entrada .e-skip,.entrada .e-cap,.entrada .e-go span{box-shadow:0 6px 16px rgba(40,22,8,.2)}
+.entrada .e-panel .e-h1{letter-spacing:-.015em}
+.entrada .e-panel .over{font:400 14px/1 'Special Elite',monospace;letter-spacing:.24em;text-transform:uppercase}
+.entrada .e-panel .txt{font:500 23px/1.2 'Caveat',cursive}
+.entrada .e-enter{font:400 18px/1 'Special Elite',monospace}
+@media(min-width:900px){.entrada .e-cap{font-size:32px}.entrada .e-panel .txt{font-size:26px}}
+.entrada{position:fixed;inset:0;z-index:900;overflow:hidden scroll;overscroll-behavior:contain;scrollbar-width:none;transition:opacity .45s ease}
+.entrada::-webkit-scrollbar{display:none}
+.entrada[hidden]{display:none}
+.entrada.is-leaving{opacity:0;pointer-events:none}
+.entrada:focus{outline:none}
+.con-entrada{overflow:hidden}

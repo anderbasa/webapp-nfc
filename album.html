@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Álbum — UDA 2026</title>
+  <meta name="description" content="Las fotos de este momento del verano." />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="theme-color" content="#b8895b" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Un recuerdo de UDA 2026" />
+  <meta property="og:description" content="Escanea el imán y revive el momento." />
+  <meta property="og:image" content="icon-512.png" />
+  <meta name="twitter:card" content="summary" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Caveat:wght@500;700&family=Special+Elite&family=Inter:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Caveat:wght@500;700&family=Special+Elite&family=Inter:wght@400;500&display=swap" /></noscript>
+  <link rel="preload" href="data/gate.json" as="fetch" crossorigin />
+  <link rel="preload" href="data/countries.enc" as="fetch" crossorigin />
+  <link rel="preload" href="data/catalog.enc" as="fetch" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="album-header" id="album-header" aria-live="polite">
+    <!-- Cabecera del billete/postal, generada por JavaScript -->
+  </header>
+
+  <main class="gallery" id="gallery" aria-live="polite">
+    <!-- Fotos generadas por JavaScript -->
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-stage"><div class="lightbox-track" id="lightbox-track"></div></div>
+    <button class="lightbox-close" aria-label="Cerrar">&times;</button>
+    <button class="lightbox-prev" aria-label="Foto anterior">&#8249;</button>
+    <button class="lightbox-next" aria-label="Foto siguiente">&#8250;</button>
+    <span class="lightbox-counter" id="lightbox-counter"></span>
+  </div>
+
+  <script defer src="js/vault.js"></script>
+  <script defer src="js/photos.js"></script>
+  <script defer src="js/spring.js"></script>
+  <script defer src="js/album.js"></script>
+  <script defer src="js/register-sw.js"></script>
+</body>
+</html>
